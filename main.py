@@ -177,7 +177,7 @@ def calculate_fares(passengers, zones_travelled):
     category_totals = {}
     total_cost = 0
     
-    for category, quantity in passengers.items():
+    for category, quantity in passengers.item():
         
         fare = fares[category]
         
@@ -188,3 +188,27 @@ def calculate_fares(passengers, zones_travelled):
         total_cost += category_cost
     
     return category_totals, total_cost
+
+
+#----------------------------------------------------------------
+# 9. PROCESS PAYMENT
+#----------------------------------------------------------------
+
+def process_payment(total_cost):
+    
+    while True:
+        try: 
+            amount_reveiced = int(input("Enter the amomunt received (in cents): "))
+            
+            if amount_reveiced <= 0:
+                print("Please enter an amount greater than zero.")
+                
+            elif amount_reveiced >= total_cost:
+                change = amount_reveiced - total_cost
+                return amount_reveiced, change      
+            
+            else:
+                print("Insufficient payment. Please enter a higher amount.")
+        
+        except ValueError:
+            print("Invalid input. Please enter a who number.")
