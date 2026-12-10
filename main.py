@@ -37,11 +37,12 @@ stations_by_zone = {
         "Wicyt"
     ],
     
-    "Dowtown": [
+    "Downtown": [
         "Adohad",
         "Brunad",
         "Ederif",
         "Elyot",
+        "Erean",
         "Holmer",
         "Keivia",
         "Marend",
@@ -49,7 +50,7 @@ stations_by_zone = {
         "Pryn",
         "Ruril",
         "Ryall",
-        "Vartwall",
+        "Vertwall",
         "Zord"
     ]
 }
@@ -75,3 +76,22 @@ fares = {
     "Senior": 1025,
     "Student": 1750 
 }
+
+#-----------------------------------------
+# 4. DISPLAY STATIONS
+#-----------------------------------------
+
+def display_stations():
+    
+    print("\n===================")
+    print("CENTRALA UNDERGROUND")
+    print("=====================")
+    
+    for zone, station in stations_by_zone.items():
+        
+        print(f"\n{zone.upper()} ZONE")
+        
+        print("-" * 30)
+        
+        for station in sorted(station):
+            print(station)
