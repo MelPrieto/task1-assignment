@@ -122,3 +122,22 @@ def select_zone(message):
         else:
             print("Invalid selection. Please choose 1, 2, or 3")
             
+            
+#-------------------------------------------------------------
+# 6. CALCULATE ZONES TRAVELLED
+#-------------------------------------------------------------
+
+def calculate_zone(start_zone, destination_zone):
+    
+    start_level = zone_levels[start_zone]
+    destination_level = zone_levels[destination_zone]
+    
+    zones_travelled = abs(destination_level - start_level) + 1
+    
+    return zones_travelled
+            
+# TEMPORARY TEST 
+print(calculate_zone("Central", "Downtown"))
+print(calculate_zone("Downtown", "Central"))
+print(calculate_zone("Midtown", "Midtown"))
+            
