@@ -212,3 +212,36 @@ def process_payment(total_cost):
         
         except ValueError:
             print("Invalid input. Please enter a who number.")
+            
+
+#------------------------------------------------------------------------------------------
+# 10. PRINT RECEIPT
+#------------------------------------------------------------------------------------------
+
+def print_receipt(start_zone, destination_zone, zones_travelled, passengers, category_totals, total_cost, amount_received, change):
+    
+    current_time = datetime.now()
+    
+    print("\n==========================================================================================")
+    print("                    CENTRALA UNDERGROUND")
+    print("============================================================================================")
+    
+    
+    print(f"Date: {current_time.strftime('%Y-%m-%d')}")
+    print(f"Time: {current_time.strftime('%H:%M:%S')}")
+    
+    print("-------------------------------------------")
+    print(f"Origin: {start_zone}")
+    print(f"Destination: {destination_zone}")
+    print(f"Zones travelled: {zones_travelled}")
+    print("-------------------------------------------")
+    
+    print("\nPASSENGER DETAILS")
+    print("----------------------------------")
+    
+    for category, quantity in passengers.items():
+        
+        category_cost = category_totals[category]
+        
+        print(f"{category}: {quantity}")
+        print(f"Fare total: {category_cost} cents")
