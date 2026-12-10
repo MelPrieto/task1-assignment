@@ -95,3 +95,30 @@ def display_stations():
         
         for station in sorted(station):
             print(station)
+            
+#----------------------------------------------
+# 5. SELECT A ZONE
+#----------------------------------------------
+
+def select_zone(message):
+    
+    zones = list(zone_levels.keys())
+    
+    while True:
+        
+        print(f"\n{message}")
+        
+        for number, zone in enumerate(zones, start=1):
+            print(f"{number}. {zone}")
+            
+        choice = input("Selec a zone (1-3): ").strip()
+            
+        if choice.isdigit() and 1 <= int(choice) <= len(zones):
+                
+                selected_zone = zones[int(choice) - 1]
+                
+                return selected_zone
+            
+        else:
+            print("Invalid selection. Please choose 1, 2, or 3")
+            
