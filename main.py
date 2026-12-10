@@ -167,3 +167,24 @@ def get_passengers():
                 print("Invelid input. Please enter a whole number.")
             
     return passengers
+
+#-----------------------------------------------------------------------------
+# 8. CALCULATE FARES
+#-----------------------------------------------------------------------------
+
+def calculate_fares(passengers, zones_travelled):
+    
+    category_totals = {}
+    total_cost = 0
+    
+    for category, quantity in passengers.items():
+        
+        fare = fares[category]
+        
+        category_cost = fare * zones_travelled * quantity
+        
+        category_totals[category] = category_cost
+        
+        total_cost += category_cost
+    
+    return category_totals, total_cost
