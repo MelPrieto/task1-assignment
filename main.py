@@ -137,7 +137,33 @@ def calculate_zone(start_zone, destination_zone):
     return zones_travelled
             
 # TEMPORARY TEST 
-print(calculate_zone("Central", "Downtown"))
-print(calculate_zone("Downtown", "Central"))
-print(calculate_zone("Midtown", "Midtown"))
+#print(calculate_zone("Central", "Downtown"))
+#print(calculate_zone("Downtown", "Central"))
+#print(calculate_zone("Midtown", "Midtown"))
             
+
+#----------------------------------------------------------------------------
+# 7. REGISTER PASSENGER
+#----------------------------------------------------------------------------
+
+def get_passengers():
+    
+    passengers = {}
+    
+    for category in fares:
+        while True:
+            try:
+                quantity = int(input(f"Enter the number of {category} passengers: "))
+            
+            
+                if quantity >= 0:
+                    passengers[category] = quantity
+                    break
+            
+                else:
+                    print("Please enter a positive number or zero")
+                
+            except ValueError:
+                print("Invelid input. Please enter a whole number.")
+            
+    return passengers
